@@ -1,0 +1,27 @@
+{
+  "gradient_barrier_start": {
+    "prefix": "gradient_barrier_start",
+    "body": "gradient_barrier_start()",
+    "description": "Gradient Barrier \u00b7 Coordinate a fixed count of host-deduplicated gradient contributions before a single optimizer step."
+  },
+  "gradient_barrier_step": {
+    "prefix": "gradient_barrier_step",
+    "body": "gradient_barrier_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Gradient Barrier \u00b7 Coordinate a fixed count of host-deduplicated gradient contributions before a single optimizer step."
+  },
+  "gradient_barrier_command": {
+    "prefix": "gradient_barrier_command",
+    "body": "gradient_barrier_command(${1:snapshot})",
+    "description": "Gradient Barrier \u00b7 Coordinate a fixed count of host-deduplicated gradient contributions before a single optimizer step."
+  },
+  "gradient_barrier_replay": {
+    "prefix": "gradient_barrier_replay",
+    "body": "gradient_barrier_replay(${1:events}, ${2:values})",
+    "description": "Gradient Barrier \u00b7 Coordinate a fixed count of host-deduplicated gradient contributions before a single optimizer step."
+  },
+  "Import gradient_barrier": {
+    "prefix": "use_gradient_barrier",
+    "body": "use vendor::gradient_barrier::gradient_barrier;",
+    "description": "Import the installed Gradient Barrier module"
+  }
+}

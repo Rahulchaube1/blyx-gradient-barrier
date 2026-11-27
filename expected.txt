@@ -1,0 +1,5 @@
+start_round
+accumulate_one
+reject
+seal_reduction
+apply_optimizer
