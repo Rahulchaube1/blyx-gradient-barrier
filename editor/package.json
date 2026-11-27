@@ -2,7 +2,7 @@
   "name": "blyx-gradient-barrier",
   "displayName": "Gradient Barrier for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Coordinate a fixed count of host-deduplicated gradient contributions before a single optimizer step.",
   "license": "MIT",
   "engines": {

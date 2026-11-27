@@ -2,7 +2,9 @@
 
 Coordinate a fixed count of host-deduplicated gradient contributions before a single optimizer step.
 
-Machine learning and evaluation · framework · 0.1.1
+Machine learning and evaluation · framework · 0.1.2
+
+Framework bird: Red-crowned crane.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- workers 2 contribution 0 contribution 0 step 0
 ## Try the published project
 
 ```sh
-nest demo gradient_barrier@0.1.1
+nest demo gradient_barrier@0.1.2
 blyxc native-run gradient_barrier-demo/main.blyx
 ```
 
-Install with `nest add gradient_barrier@0.1.1` and import `vendor::gradient_barrier::gradient_barrier`.
+Install with `nest add gradient_barrier@0.1.2` and import `vendor::gradient_barrier::gradient_barrier`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
