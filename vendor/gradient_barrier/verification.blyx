@@ -1,0 +1,56 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use gradient_barrier;
+
+pub fn gradient_barrier_verify_install() -> i64 {
+    let mut state = gradient_barrier_start();
+    state = gradient_barrier_step(state, "workers", 2.0);
+    if (gradient_barrier_command(state)) != "start_round" { return 1; }
+    state = gradient_barrier_step(state, "contribution", 0.0);
+    if (gradient_barrier_command(state)) != "accumulate_one" { return 2; }
+    state = gradient_barrier_step(state, "step", 0.0);
+    if (gradient_barrier_command(state)) != "reject" { return 3; }
+    state = gradient_barrier_step(state, "contribution", 0.0);
+    if (gradient_barrier_command(state)) != "seal_reduction" { return 4; }
+    state = gradient_barrier_step(state, "step", 0.0);
+    if (gradient_barrier_command(state)) != "apply_optimizer" { return 5; }
+    if (len(gradient_barrier_step([], "bad", 0.0))) != 0 { return 6; }
+    if (gradient_barrier_command(gradient_barrier_step(gradient_barrier_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(gradient_barrier_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "workers");
+    events = args_push(events, "contribution");
+    events = args_push(events, "contribution");
+    events = args_push(events, "step");
+    if (gradient_barrier_command(gradient_barrier_replay(events, [2, 0, 0, 0]))) != "apply_optimizer" { return 9; }
+    let branch_0 = gradient_barrier_step([0, 0, 0], "workers", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && gradient_barrier_command(branch_0) == "start_round") != true { return 10; }
+    let branch_1 = gradient_barrier_step([1, 2, 0], "contribution", 0.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && gradient_barrier_command(branch_1) == "accumulate_one") != true { return 11; }
+    let branch_2 = gradient_barrier_step([1, 1, 0], "contribution", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && gradient_barrier_command(branch_2) == "seal_reduction") != true { return 12; }
+    let branch_3 = gradient_barrier_step([2, 0, 0], "step", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && gradient_barrier_command(branch_3) == "apply_optimizer") != true { return 13; }
+    let branch_4 = gradient_barrier_step([3, 0, 0], "workers", 1.0);
+    if (at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && gradient_barrier_command(branch_4) == "start_round") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn gradient_barrier_check_name(code: i64) -> str {
+    if code == 1 { return "workers 2.0: start_round"; }
+    if code == 2 { return "contribution 0.0: accumulate_one"; }
+    if code == 3 { return "step 0.0: reject"; }
+    if code == 4 { return "contribution 0.0: seal_reduction"; }
+    if code == 5 { return "step 0.0: apply_optimizer"; }
+    if code == 6 { return "len(gradient_barrier_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "gradient_barrier_command(gradient_barrier_step(gradient_barrier_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(gradient_barrier_replay(args_new(), [1]))"; }
+    if code == 9 { return "gradient_barrier_command(gradient_barrier_replay(events, [2, 0, 0, 0]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && gradient_barrier_command(branch_0) == \"start_round\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && gradient_barrier_command(branch_1) == \"accumulate_one\""; }
+    if code == 12 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && gradient_barrier_command(branch_2) == \"seal_reduction\""; }
+    if code == 13 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && gradient_barrier_command(branch_3) == \"apply_optimizer\""; }
+    if code == 14 { return "at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && gradient_barrier_command(branch_4) == \"start_round\""; }
+    ""
+}
